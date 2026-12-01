@@ -1,13 +1,11 @@
 def part_one(input)
-    hash = {}
-    input.uniq.each { |key| hash[key] = input.count(key) }
-    hash.to_a.sort { |a, b| b[1] <=> a[1] }.first(3).map(&:first).inject(:*)
+    input.uniq.map { |key| [key, input.count(key)] }
+    .sort { |a, b| b[1] <=> a[1] }.first(3).map(&:first).inject(:*)
 end
 
 def part_two(input)
-    hash = {}
-    input.uniq.each { |key| hash[key] = input.count(key) }
-    hash.to_a.sort { |a, b| a[1] <=> b[1] }.first(3).map(&:first).inject(:*)
+    input.uniq.map { |key| [key, input.count(key)] }
+    .sort { |a, b| a[1] <=> b[1] }.first(3).map(&:first).inject(:*)
 end
 
 example = File.readlines('1_example.txt').map(&:chomp).map(&:to_i)
